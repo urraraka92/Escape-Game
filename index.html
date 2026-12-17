@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Planète - Escape game du développement durable</title>
+  <meta name="description" content="Escape game 3D pour collégiens : résous les énigmes sur les déchets, l'eau, l'énergie et la biodiversité pour sortir de la salle.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Scène 3D -->
+  <div id="game"></div>
+
+  <!-- Écran d'accueil -->
+  <div id="startScreen" class="screen">
+    <div class="card">
+      <h1>Mission Planète</h1>
+      <p>
+        La salle de sciences s'est verrouillée ! Pour ouvrir la porte, retrouve les
+        4 chiffres du code. Chaque chiffre est gardé par un défi sur le
+        développement durable : déchets, eau, énergie et biodiversité.
+      </p>
+      <p>
+        Tu as 15 minutes. Réponds juste aux questions pour gagner chaque chiffre,
+        puis tape le code à la porte, dans l'ordre des panneaux 1 à 4.
+      </p>
+      <ul class="commandes">
+        <li><kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> ou les flèches : se déplacer</li>
+        <li>Souris : regarder autour de toi (clique dans la scène pour l'activer)</li>
+        <li><kbd>E</kbd> ou clic : examiner un objet quand le message apparaît</li>
+        <li><kbd>H</kbd> : demander un indice (coûte 30 secondes)</li>
+        <li><kbd>Échap</kbd> : libérer la souris ou fermer une fenêtre</li>
+      </ul>
+      <button id="startBtn" class="btn" type="button">Commencer la mission</button>
+    </div>
+  </div>
+
+  <!-- Interface pendant le jeu -->
+  <div id="hud" class="hidden">
+    <div id="hudHaut">
+      <div id="timer" class="pastille">15:00</div>
+      <div id="codeBox" class="pastille">
+        <span>Code</span>
+        <div id="slots"></div>
+      </div>
+      <button id="hintBtn" class="btn secondaire" type="button">Indice (H)</button>
+    </div>
+    <div id="viseur"></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="lockNote" class="hidden">Clique dans la scène pour regarder avec la souris (ou utilise les flèches gauche et droite).</div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <!-- Fenêtre de question -->
+  <div id="quizModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Défi">
+    <div class="card" id="quizBody"></div>
+  </div>
+
+  <!-- Fenêtre du digicode -->
+  <div id="keypadModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Digicode de la porte">
+    <div class="card" id="keypadBody"></div>
+  </div>
+
+  <!-- Écran de fin -->
+  <div id="endScreen" class="screen hidden">
+    <div class="card" id="endBody"></div>
+  </div>
+
+  <!-- Three.js (version classique, sans module) puis le jeu -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
